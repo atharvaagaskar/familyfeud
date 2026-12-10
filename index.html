@@ -126,8 +126,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:32px;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
 .sync{font-size:16px;color:var(--muted)}
 .qlist{display:grid;gap:6px}
-.qi{display:flex;gap:10px;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:9px 11px;font-size:18px;line-height:1.15}
-.qi b{color:var(--gold);min-width:1.4em}
+.qi{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:9px 11px;font-size:18px;line-height:1.15}
+.qi b{color:var(--gold);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
 .qi.cur{border-color:var(--gold);background:#1b3399}
 .qi span{min-width:0}
 .qhead{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:700;margin:0 0 12px;text-wrap:balance}
@@ -157,10 +157,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .prev.fit{height:auto;width:100%}
 .prev{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:2px solid var(--line)}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) 54px 70px;gap:8px;align-items:center}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:center}
 .trow.head{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.trow.head span:nth-child(n+2){text-align:center}
-.trow .sc{font-family:var(--f-display);font-size:26px;text-align:center}
+.trow.head span:nth-child(2){text-align:center}
+.trow input.sc{font-family:var(--f-display);font-size:26px;text-align:center;padding:5px 6px}
 .trow input,.field{background:#06103f;border:2px solid var(--line);border-radius:8px;color:#fff;font:inherit;font-size:19px;padding:7px 9px;min-width:0;width:100%}
 .trow input.nm{border-left:8px solid var(--tc,var(--line))}
 .scores{display:grid;gap:8px}
@@ -186,57 +186,67 @@ details summary{cursor:pointer;font-size:17px;font-weight:600;color:var(--gold);
 
 /* ---------------- questions ---------------- */
 const DEFAULT_TEXT = `
-Name something that can be inflated or deflated.
-Balloon (44)
-Tire (25)
-Beach ball (10)
-Ego (7)
-Raft (5)
+Name something you would find in a school backpack.
+Textbooks/Notebooks (28)
+Pens/Pencils (22)
+Laptop/Chromebook (14)
+Water bottle (10)
+Snacks/Lunch (9)
+Phone charger (7)
+Calculator (6)
+Headphones (4)
 
-Name something that might be full of holes.
-Swiss Cheese (40)
-Clothes/Socks (16)
-Alibi/Story (14)
-Net/Fishing Net (9)
-Colander/Strainer (8)
-Golf Course (2)
-Screen (2)
-Road/Street (2)
+Name a reason students are late to class.
+Overslept/Alarm (30)
+Traffic/Missed bus (22)
+Crowded hallway (14)
+Locker trouble (10)
+Talking to friends (8)
+Bathroom (7)
+Forgot something (5)
+Teacher kept them (4)
 
-Name something you don't want people to ask you for.
-Money/Donations (91)
-Age (3)
-Weight (2)
-Advice (2)
+Name something students do during lunch.
+Eat (35)
+Talk with friends (24)
+Scroll their phone (13)
+Homework (9)
+Play sports/Go outside (7)
+Go to the library (5)
+Play cards/Games (4)
+Nap/Rest (3)
 
-Name something that you might find in a bathtub.
-Water (44)
-Soap (25)
-Rubber duck (10)
-Shampoo (7)
-Bubbles (5)
+Name a school subject.
+Math (25)
+English (20)
+Science (18)
+History (12)
+Gym/PE (10)
+Art (6)
+Music (5)
+Foreign language (4)
 
-Other than feet, name something that runs.
-Water/Toilet (37)
-Engine/Car (24)
-Refrigerator (10)
-Nose (8)
-Clock (3)
+Name something you would bring to a pep rally.
+School colors/Spirit shirt (28)
+Face paint (20)
+Signs/Posters (16)
+Noisemakers/Pom-poms (12)
+Snacks (9)
+Megaphone/Cowbell (6)
+Flag/Banner (5)
+Water bottle (4)
 
-Name something with teeth.
-A Comb (8)
-A Saw (2)
-A Zipper (4)
-Animals (66)
-People (19)
-
-Name something people have less of as they get older.
-Hair (40)
-Energy/Vitality (12)
-Teeth (9)
-Appetite (9)
-Patience (7)
+Name a spirit week dress-up day.
+Pajama day (30)
+Jersey/Sports day (20)
+Twin day (14)
+Crazy hair day (12)
+Color day (8)
+Decades day (7)
+Costume/Character day (5)
+Hat day (4)
 `;
+const DEFAULT_LABELS=['Question 1','Question 2','Question 3','Question 4','Tiebreaker 1','Tiebreaker 2'];
 
 function parseQs(text){
   const out=[]; let cur=null;
@@ -247,7 +257,7 @@ function parseQs(text){
     if(m){ if(cur) cur.a.push({t:m[1].trim(),p:+m[2]}); }
     else { cur={q:line.replace(/^\d+[.)]\s*/,''),a:[]}; out.push(cur); }
   }
-  return out.filter(x=>x.a.length).map(x=>({q:x.q,a:x.a.slice(0,8),rev:[],who:[]}));
+  return out.filter(x=>x.a.length).map(x=>({q:x.q,a:x.a.slice(0,8),label:'',rev:[],who:[]}));
 }
 
 /* ---------------- teams ---------------- */
@@ -255,16 +265,17 @@ const TCOL=['#ffc83a','#ff7a45','#34d97b','#b88cff'];
 const TINK=['#1a1300','#1d0900','#032313','#16062e'];
 
 /* ---------------- state ---------------- */
-const KEY='spirit-feud-host-v6', WKEY='spirit-feud-wire-v6';
+const KEY='spirit-feud-host-v7', WKEY='spirit-feud-wire-v7';
+function defaultQs(){ const qs=parseQs(DEFAULT_TEXT); qs.forEach((q,i)=>{ q.label=DEFAULT_LABELS[i]||('Extra '+(i+1)); }); return qs; }
 function fresh(){
-  return {title:'Spirit Week Feud',qs:parseQs(DEFAULT_TEXT),qi:0,strikes:0,pick:null,showQ:true,winner:'off',
+  return {title:'Spirit Week Feud',qs:defaultQs(),qi:0,strikes:0,pick:null,showQ:true,winner:'off',
     teams:[{name:'Grade 9',adj:0},{name:'Grade 10',adj:0},{name:'Grade 11',adj:0},{name:'Grade 12',adj:0}],
     fx:{id:0,type:'none',team:null}};
 }
 function load(){
   try{
     const s=JSON.parse(localStorage.getItem(KEY));
-    if(s&&s.qs&&s.qs.length&&s.teams&&s.teams.length===4){ s.qs.forEach(q=>{ q.rev=q.rev||[]; q.who=q.who||[]; }); return s; }
+    if(s&&s.qs&&s.qs.length&&s.teams&&s.teams.length===4){ s.qs.forEach((q,i)=>{ q.rev=q.rev||[]; q.who=q.who||[]; q.label=q.label||('Question '+(i+1)); }); return s; }
   }catch(e){}
   return fresh();
 }
@@ -277,7 +288,7 @@ function scores(s){
 }
 function wire(s){
   const q=s.qs[Math.min(s.qi,s.qs.length-1)], sc=scores(s);
-  return {title:s.title,q:{q:q.q,a:q.a},rev:q.rev,who:q.who,strikes:s.strikes,showQ:s.showQ,winner:s.winner,
+  return {title:s.title,q:{q:q.q,a:q.a,label:q.label||''},rev:q.rev,who:q.who,strikes:s.strikes,showQ:s.showQ,winner:s.winner,
     teams:s.teams.map((t,i)=>({name:t.name,score:sc[i]})),fx:s.fx};
 }
 
@@ -407,7 +418,7 @@ function createStage(opts){
   function update(w){
     const k=w.q.q+'|'+w.q.a.map(a=>a.t+':'+a.p).join(',');
     if(k!==key){ key=k; build(w.q); }
-    $('.title').textContent=w.title||'';
+    $('.title').textContent=[w.title||'',w.q.label||''].filter(Boolean).join('  \u00b7  ');
     const qt=$('.qtext'); qt.textContent=w.showQ?w.q.q:'Survey says!'; qt.classList.toggle('hid',!w.showQ);
     slots.forEach((s,i)=>{
       const a=w.q.a[i], on=!!w.rev[i]&&!!a;
@@ -564,7 +575,7 @@ function host(){
       '<textarea class="field" id="addtxt" spellcheck="false" placeholder="Name a fruit that is red.\nApple (50)\nStrawberry (30)\nCherry (20)"></textarea>'+
       '<div class="btns"><button class="btn gold sm" id="addbtn">Add to game</button><button class="btn sm" id="delbtn">Delete current</button></div>'+
       '<p class="hint" id="addmsg"></p></details></div></section>'+
-    '<section class="stack"><div class="card"><h2>Current question</h2><p class="qhead" id="qhead"></p><div class="alist" id="alist"></div>'+
+    '<section class="stack"><div class="card"><h2 id="qlabel">Current question</h2><p class="qhead" id="qhead"></p><div class="alist" id="alist"></div>'+
       '<div class="btns"><button class="btn red" id="bStrike">Strike (big X)</button><button class="btn" id="bClear">Clear strikes</button>'+
       '<button class="btn" id="bAll">Reveal all</button><button class="btn" id="bNone">Hide all</button>'+
       '<button class="btn" id="bQ"></button></div>'+
@@ -574,6 +585,9 @@ function host(){
       '<div class="btns"><button class="btn gold" id="bWin">Reveal winner</button><button class="btn" id="bWinOff">Hide winner</button></div>'+
       '<p class="hint">Reveal winner shows a few seconds of build-up, then the winning grade with the other grades below.</p></div>'+
       '<div class="card"><h2>Grades and scores</h2><div class="scores" id="scores"></div>'+
+        '<p class="hint">To fix a score, type the right number in its box.</p>'+
+        '<div class="btns"><button class="btn sm" id="bResetS">Reset scores</button><button class="btn sm" id="bResetAll">Start over</button></div>'+
+        '<p class="hint">Reset scores sets every grade to 0. Start over also hides every answer, clears strikes and goes back to Question 1.</p>'+
         '<div style="margin-top:10px"><input class="field" id="ttl" aria-label="Game title" placeholder="Game title"></div></div>'+
       '<div class="card"><h2>Sound effects</h2><div id="snds"></div>'+
         '<p class="hint">Put the real game clips in a folder named <b>sounds</b> next to the page, named reveal, correct and strike (mp3 or wav). Nothing plays until the files are there.</p></div></section>'+
@@ -593,6 +607,7 @@ function host(){
   $('addbtn').onclick=()=>{
     const add=parseQs($('addtxt').value);
     if(!add.length){ $('addmsg').textContent='No questions found. Each answer needs a number in brackets, like Balloon (44).'; return; }
+    let k=S.qs.filter(x=>/^Extra /.test(x.label||'')).length; add.forEach(x=>{ x.label='Extra '+(++k); });
     S.qs=S.qs.concat(add); $('addtxt').value='';
     $('addmsg').textContent='Added '+add.length+' question'+(add.length>1?'s':'')+'.';
     save(); pushWire(); renderHost();
@@ -604,16 +619,39 @@ function host(){
   };
   // grade rows are built once so typing is never interrupted
   const sc=$('scores');
-  sc.innerHTML='<div class="trow head"><span>Grade</span><span>Points</span><span>Adjust</span></div>';
+  sc.innerHTML='<div class="trow head"><span>Grade</span><span>Points</span></div>';
   S.teams.forEach((t,i)=>{
     const r=document.createElement('div'); r.className='trow';
-    r.innerHTML='<input class="nm" id="tn'+i+'" aria-label="Grade '+(i+1)+' name"><div class="sc" id="ts'+i+'">0</div><input id="ta'+i+'" type="number" aria-label="Adjust points">';
+    r.innerHTML='<input class="nm" id="tn'+i+'" aria-label="Grade '+(i+1)+' name"><input class="sc" id="ts'+i+'" type="number" step="1" aria-label="Points for grade '+(i+1)+'">';
     r.querySelector('.nm').style.setProperty('--tc',TCOL[i]);
     sc.appendChild(r);
     $('tn'+i).onchange=e=>{ const teams=S.teams.map(x=>Object.assign({},x)); teams[i].name=e.target.value.trim()||('Grade '+(i+9)); commit({teams}); };
-    $('ta'+i).onchange=e=>{ const teams=S.teams.map(x=>Object.assign({},x)); teams[i].adj=parseInt(e.target.value,10)||0; commit({teams}); };
+    $('ts'+i).onchange=e=>{
+      const v=parseInt(e.target.value,10);
+      if(isNaN(v)){ e.target.value=scores(S)[i]; return; }
+      const teams=S.teams.map(x=>Object.assign({},x)); teams[i].adj=(teams[i].adj||0)+(v-scores(S)[i]);
+      commit({teams});
+    };
+  });
+  arm($('bResetS'),'Reset scores',()=>{
+    S.qs.forEach(q=>{ q.who=[]; });
+    commit({pick:null,teams:S.teams.map(t=>Object.assign({},t,{adj:0}))});
+  });
+  arm($('bResetAll'),'Start over',()=>{
+    S.qs.forEach(q=>{ q.rev=[]; q.who=[]; });
+    clearTimeout(winTimer);
+    commit({qi:0,strikes:0,pick:null,winner:'off',teams:S.teams.map(t=>Object.assign({},t,{adj:0}))},'next');
   });
   renderSync(); renderSounds(); renderHost();
+}
+// two-step button: first click asks, second click within 4 seconds does it
+function arm(btn,label,fn){
+  let t=null;
+  btn.onclick=()=>{
+    if(btn.dataset.armed){ clearTimeout(t); delete btn.dataset.armed; btn.textContent=label; btn.classList.remove('red'); fn(); return; }
+    btn.dataset.armed='1'; btn.textContent='Click again to confirm'; btn.classList.add('red');
+    t=setTimeout(()=>{ delete btn.dataset.armed; btn.textContent=label; btn.classList.remove('red'); },4000);
+  };
 }
 
 function renderSounds(){
@@ -642,10 +680,11 @@ function renderHost(){
   const ql=$('qlist'); ql.innerHTML='';
   S.qs.forEach((x,i)=>{
     const b=document.createElement('button'); b.className='qi'+(i===S.qi?' cur':'');
-    const n=document.createElement('b'); n.textContent=i+1;
+    const n=document.createElement('b'); n.textContent=x.label||('Question '+(i+1));
     const sp=document.createElement('span'); sp.textContent=x.q;
     b.append(n,sp); b.onclick=()=>goQ(i); ql.appendChild(b);
   });
+  $('qlabel').textContent=q.label||'Current question';
   $('qhead').textContent=q.q;
   const al=$('alist'); al.innerHTML='';
   q.a.forEach((a,i)=>{
@@ -678,7 +717,7 @@ function renderHost(){
   $('bWin').disabled=S.winner==='suspense';
   $('bWinOff').disabled=S.winner==='off';
   const set=(id,v)=>{ const e=$(id); if(e&&document.activeElement!==e) e.value=v; };
-  S.teams.forEach((t,i)=>{ set('tn'+i,t.name); set('ta'+i,t.adj||0); $('ts'+i).textContent=w.teams[i].score; });
+  S.teams.forEach((t,i)=>{ set('tn'+i,t.name); set('ts'+i,w.teams[i].score); });
   set('ttl',S.title);
   prevStage.update(w);
 }
