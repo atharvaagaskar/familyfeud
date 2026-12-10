@@ -186,67 +186,77 @@ details summary{cursor:pointer;font-size:17px;font-weight:600;color:var(--gold);
 
 /* ---------------- questions ---------------- */
 const DEFAULT_TEXT = `
-Name something you would find in a school backpack.
-Textbooks/Notebooks (28)
-Pens/Pencils (22)
-Laptop/Chromebook (14)
-Water bottle (10)
-Snacks/Lunch (9)
-Phone charger (7)
-Calculator (6)
-Headphones (4)
+Name something that can be inflated or deflated.
+Balloon (44)
+Tire (25)
+Beach ball (10)
+Ego (7)
+Raft (5)
+Pool toy/Floatie (4)
+Bounce house (3)
+Air mattress (2)
 
-Name a reason students are late to class.
-Overslept/Alarm (30)
-Traffic/Missed bus (22)
-Crowded hallway (14)
-Locker trouble (10)
-Talking to friends (8)
-Bathroom (7)
-Forgot something (5)
-Teacher kept them (4)
+Name something that might be full of holes.
+Swiss Cheese (44)
+Clothes/Socks (18)
+Alibi/Story (15)
+Net/Fishing Net (9)
+Colander/Strainer (8)
+Golf Course (2)
+Screen (2)
+Road/Street (2)
 
-Name something students do during lunch.
-Eat (35)
-Talk with friends (24)
-Scroll their phone (13)
-Homework (9)
-Play sports/Go outside (7)
-Go to the library (5)
-Play cards/Games (4)
-Nap/Rest (3)
+Name something you don't want people to ask you for.
+Money/Donations (88)
+Age (3)
+Weight (2)
+Advice (2)
+Phone number (2)
+Favors/Help (1)
+Directions (1)
+Time (1)
 
-Name a school subject.
-Math (25)
-English (20)
-Science (18)
-History (12)
-Gym/PE (10)
-Art (6)
-Music (5)
-Foreign language (4)
+Name something that you might find in a bathtub.
+Water (44)
+Soap (25)
+Rubber duck (10)
+Shampoo (7)
+Bubbles (5)
+Towel (4)
+Toys (3)
+Bath bomb (2)
 
-Name something you would bring to a pep rally.
-School colors/Spirit shirt (28)
-Face paint (20)
-Signs/Posters (16)
-Noisemakers/Pom-poms (12)
-Snacks (9)
-Megaphone/Cowbell (6)
-Flag/Banner (5)
-Water bottle (4)
+Other than feet, name something that runs.
+Water/Toilet (37)
+Engine/Car (24)
+Refrigerator (10)
+Nose (8)
+Animal/Dog (7)
+Computer/Program (6)
+Stockings/Tights (5)
+Clock (3)
 
-Name a spirit week dress-up day.
-Pajama day (30)
-Jersey/Sports day (20)
-Twin day (14)
-Crazy hair day (12)
-Color day (8)
-Decades day (7)
-Costume/Character day (5)
-Hat day (4)
+Name something with teeth.
+Animals (62)
+People (19)
+A Comb (8)
+A Zipper (4)
+A Saw (2)
+Gear/Cog (2)
+Rake (2)
+Key (1)
+
+Name something people have less of as they get older.
+Hair (40)
+Energy/Vitality (12)
+Teeth (9)
+Appetite (9)
+Patience (7)
+Memory (10)
+Hearing/Eyesight (8)
+Flexibility/Mobility (5)
 `;
-const DEFAULT_LABELS=['Question 1','Question 2','Question 3','Question 4','Tiebreaker 1','Tiebreaker 2'];
+const DEFAULT_LABELS=['Question 1','Question 2','Question 3','Question 4','Tiebreaker 1','Tiebreaker 2','Extra 1'];
 
 function parseQs(text){
   const out=[]; let cur=null;
@@ -265,7 +275,7 @@ const TCOL=['#ffc83a','#ff7a45','#34d97b','#b88cff'];
 const TINK=['#1a1300','#1d0900','#032313','#16062e'];
 
 /* ---------------- state ---------------- */
-const KEY='spirit-feud-host-v7', WKEY='spirit-feud-wire-v7';
+const KEY='spirit-feud-host-v8', WKEY='spirit-feud-wire-v8';
 function defaultQs(){ const qs=parseQs(DEFAULT_TEXT); qs.forEach((q,i)=>{ q.label=DEFAULT_LABELS[i]||('Extra '+(i+1)); }); return qs; }
 function fresh(){
   return {title:'Spirit Week Feud',qs:defaultQs(),qi:0,strikes:0,pick:null,showQ:true,winner:'off',
